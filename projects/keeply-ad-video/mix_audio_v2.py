@@ -101,7 +101,7 @@ filter_complex = (
 
     # Mix all together, normalize output
     f"[music][vo1][vo2][vo3][vo4]"
-    f"amix=inputs=5:duration=first:dropout_transition=2.0,"
+    f"amix=inputs=5:duration=first:normalize=0,"
     f"alimiter=level_in=1:level_out=0.95:limit=0.95:attack=5:release=50"
     f"[audio_out]"
 )

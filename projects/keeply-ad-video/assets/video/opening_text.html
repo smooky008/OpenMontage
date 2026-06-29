@@ -5,94 +5,56 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    width: 1920px; height: 1080px;
+    width: 3840px; height: 2160px;
     background: transparent;
     overflow: hidden;
-    font-family: 'Helvetica Neue', 'Arial', sans-serif;
+    font-family: 'FreeSans', 'FreeSansBold', 'DejaVu Sans', Arial, sans-serif;
   }
 
   .container {
     position: absolute;
-    bottom: 140px;
-    left: 100px;
+    bottom: 160px;
+    left: 0;
+    width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 0px;
-  }
-
-  /* The slash reveal mask — expands from left */
-  .line-wrap {
-    overflow: hidden;
-    height: 90px;
-    display: flex;
     align-items: center;
+    gap: 10px;
   }
 
-  .line-wrap.second {
-    height: 100px;
-    margin-top: -6px;
-  }
-
-  .text-line {
-    font-size: 76px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: #ffffff;
+  .line {
+    font-size: 112px;
+    font-weight: bold;
     text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+    -webkit-text-stroke: 7px #f88f2a;
+    paint-order: stroke fill;
     white-space: nowrap;
-    transform: translateX(-120%);
-    text-shadow: 0 2px 24px rgba(0,0,0,0.55);
+    text-align: center;
+    display: block;
   }
 
-  .line-wrap:nth-child(1) .text-line {
-    animation: slideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
-  }
-  .line-wrap:nth-child(2) .text-line {
-    animation: slideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.78s forwards;
-  }
-
-  /* Orange accent slash before text */
   .slash {
-    display: inline-block;
     color: #f88f2a;
-    margin-right: 14px;
-    font-weight: 900;
+    -webkit-text-stroke: 0;
+    margin-right: 12px;
   }
 
-  /* Bottom accent line */
-  .accent-line {
-    width: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #f88f2a 0%, rgba(248,143,42,0.3) 100%);
-    margin-top: 12px;
-    animation: lineGrow 0.5s cubic-bezier(0.4, 0, 0.2, 1) 1.3s forwards;
-  }
-
-  /* Fade out the whole container at end */
-  .container {
-    animation: fadeOut 0.5s ease 6.5s forwards;
-  }
-
-  @keyframes slideIn {
-    to { transform: translateX(0); }
-  }
-  @keyframes lineGrow {
-    to { width: 520px; }
-  }
-  @keyframes fadeOut {
-    to { opacity: 0; }
+  .accent-bar {
+    width: 520px;
+    height: 4px;
+    background: #f88f2a;
+    border-radius: 2px;
+    margin-top: 10px;
   }
 </style>
 </head>
 <body>
   <div class="container">
-    <div class="line-wrap">
-      <div class="text-line"><span class="slash">/</span>Your Home.</div>
-    </div>
-    <div class="line-wrap second">
-      <div class="text-line"><span class="slash">/</span>Our Mission.</div>
-    </div>
-    <div class="accent-line"></div>
+    <div class="line"><span class="slash">/</span>Your Home.</div>
+    <div class="line"><span class="slash">/</span>Our Mission.</div>
+    <div class="accent-bar"></div>
   </div>
 </body>
 </html>
